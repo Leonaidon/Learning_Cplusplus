@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+void hack(int* pointer)
+{
+    *pointer = *pointer * 99;
+}
+
+int main() {
+    int energy = 10;
+
+    cout << "Energy before boost: " << energy;
+
+    int* pointer = &energy;
+
+    hack(pointer);
+
+    cout << "\nEnergy after boost: " << energy;
+
+    return 0;
+}
