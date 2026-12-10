@@ -1,0 +1,59 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+void fillCustomMatrix(vector<vector<int>>& matrix) {
+    int num = 1;
+    for (int i = 0; i < matrix.size(); i++) {
+        for (int j = 0; j < matrix.size(); j++) {
+            matrix[i][j] = num;
+            num++;
+        }
+    }
+}
+
+void printMatrix(const vector<vector<int>>& matrix, int size) {
+    for (int i1 = 0; i1 < matrix.size(); i1++) 
+    {
+        cout << "\n \t";
+        for (int j1 = 0; j1 < size; j1++) 
+        {
+            cout << matrix[i1][j1];
+            cout << " ";
+        }
+    }
+}
+
+int findMaximum(vector<vector<int>> matrix, int size) {
+    int maxVal = 0;
+    
+    for (int i2 = 0; i2 < matrix.size(); i2++) 
+    {
+        for (int j2 = 0; j2 < size; j2++) 
+        {
+            if (maxVal < matrix[i2][j2]) 
+            {
+                maxVal = matrix[i2][j2];
+            }
+        }
+        
+        return maxVal;
+    }
+}
+
+int main() {
+    int size;
+    cout << "Enter matrix size: ";
+    cin >> size;
+
+    vector<vector<int>> matrix(size, vector<int>(size));
+    
+    fillCustomMatrix(matrix);
+    
+    printMatrix(matrix, size);
+    
+    cout << "\nBiggest value: " << findMaximum(matrix, size);
+
+    return 0;
+}
