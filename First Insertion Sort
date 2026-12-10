@@ -1,0 +1,44 @@
+#include <iostream>
+#include <cstdlib> // rand() и srand()
+#include <ctime>   // time()
+
+using namespace std;
+
+int main() {
+
+    srand(static_cast<unsigned int>(time(nullptr)));
+
+    const int size = 15;
+    int arr[size];
+
+    // 2. ЗАПОЛНЕНИЕ МАССИВА СЛУЧАЙНЫМИ ЧИСЛАМИ
+    for (int i = 0; i < size; i++) {
+        arr[i] = rand() % 100;
+    }
+
+    cout << "Unsorted: ";
+    for (int i = 0; i < size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    // sortirovka Insertion
+    for (int i = 0; i < size; i++) {
+        int key = arr[i];
+        int j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+        }
+        arr[j + 1] = key;
+    }
+
+    cout << "Sorted: ";
+    for (int i1 = 0; i1 < size; i1++) {
+        cout << arr[i1] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
